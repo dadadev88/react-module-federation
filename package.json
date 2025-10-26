@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "deploy:shell": "sh deploy.sh blog-app mfe-blog-shell",
+    "deploy:comments": "sh deploy.sh blog-app mfe-blog-comments"
+  }
+}

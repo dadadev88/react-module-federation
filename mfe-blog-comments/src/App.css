@@ -1,0 +1,40 @@
+.MFE_CommentsApp {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.CommentsHeader {
+  border-bottom: 1px solid #ccc;
+  background-color: lightslategray;
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.CommentsHeader nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.CommentsHeader nav ul li {
+  display: inline;
+  margin-right: 1rem;
+  transition: all .2s ease-in-out;
+  cursor: pointer;
+}
+
+.CommentsHeader nav ul li:hover {
+  opacity: .8;
+}
+
+.CommentsHeader nav ul li.active {
+  font-weight: bold;
+  text-decoration: underline;
+  font-size: 1.2rem;
+}
+

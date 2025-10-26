@@ -1,0 +1,41 @@
+.Comments,
+.CommentsX {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: #3b5998;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.CommentsX {
+  background-color: rgb(34, 34, 34);
+  color: white;
+}
+
+.Comments ul,
+.CommentsX ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.Comments ul li {
+  font-size: .8rem;
+  background-color: #f0f0f0;
+  padding: 8px;
+}
+
+.Comment button {
+  border: none;
+  cursor: pointer;
+}
+.Comment button.like {
+  background-color: lightskyblue;
+}
+.Comment button.dislike {
+  background-color: lightcoral;
+}
+

@@ -18,6 +18,7 @@ export const Header = () => {
 
   React.useEffect(() => {
     window.addEventListener('like', handleLike);
+
     return () => {
       window.removeEventListener('like', handleLike);
     };
@@ -27,8 +28,8 @@ export const Header = () => {
     <header className="Header">
       <h2>MFE BlogShell</h2>
       <ul className="Header__nav">
-        <li className={location.pathname === "/" ? "active" : "" + "header-link"}>
-          <Link className="header-link" to="/">Home</Link>
+        <li className={location.pathname.startsWith("/home") ? "active" : ""}>
+          <Link className="header-link" to="/home">Home</Link>
         </li>
         <li className={location.pathname.startsWith("/comments") ? "active" : ""}>
           <Link className="header-link" to="/comments">Comments</Link>

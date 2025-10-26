@@ -2,10 +2,11 @@ const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
+const LOCAL_PORT = 3001;
 const isProduction = process.env.APP_ENV === 'production';
 const publicPath = isProduction
   ? '/aws/dadadev/blog-app/remote/mfe-blog-comments/'
-  : 'http://localhost:3001/';
+  : 'http://localhost:' + LOCAL_PORT + '/';
 
 console.log('Package is built in', isProduction ? 'production' : 'development');
 console.log('Public path:', publicPath);
@@ -14,7 +15,7 @@ module.exports = {
   entry: './src/index.js',
   mode: isProduction ? 'production' : 'development',
   devServer: {
-    port: 3001,
+    port: LOCAL_PORT,
     hot: true,
     historyApiFallback: true,
   },

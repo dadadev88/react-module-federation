@@ -3,3 +3,10 @@ declare module 'blogComments/BlogComments' {
   const BlogComments: ComponentType<{}>;
   export default BlogComments;
 }
+
+declare module 'blogHome/BlogHome' {
+  import { ComponentType } from 'react';
+  const HomeApp: ComponentType<{}>;
+  export default HomeApp;
+}
+

@@ -2,31 +2,29 @@ const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
-const isProduction = process.env.APP_ENV === 'production';
-const publicPath = isProduction
-  ? '/aws/dadadev/blog-app/remote/mfe-blog-shell/'
-  : 'http://localhost:3000/';
-const blogComments = isProduction
-  ? 'blogComments@http://localhost/aws/dadadev/blog-app/remote/mfe-blog-comments/remoteEntry.js'
-  : 'blogComments@http://localhost:3001/remoteEntry.js';
+const publicPath = 'http://localhost:3000/';
 
-console.log('Package is built in', isProduction ? 'production' : 'development');
+const getRemotesEntryUrl = () => {
+  const REMOTE_BASE_URL = 'http://localhost';
+
+  return {
+    blogComments: 'blogComments@' + REMOTE_BASE_URL + ':3001/remoteEntry.js',
+    blogHome: 'blogHome@' + REMOTE_BASE_URL + ':3002/remoteEntry.js',
+  };
+}
+
 console.log('Public path:', publicPath);
-console.log(`Blog comments remote entry: ${blogComments}`);
+console.log(`Blog remotes entry:`, getRemotesEntryUrl());
 
 module.exports = {
   entry: './src/index.js',
-  mode: isProduction ? 'production' : 'development',
-  devServer: {
-    port: 3000,
-    hot: true,
-    historyApiFallback: true,
-  },
+  mode: 'development',
+  devServer: { port: 3000, hot: true, historyApiFallback: true, },
   output: {
     path: path.resolve(__dirname, 'dist'),
     publicPath,
-    filename: isProduction ? '[name].[contenthash:8].js' : '[name].js',
-    chunkFilename: isProduction ? '[name].[contenthash:8].chunk.js' : '[name].chunk.js',
+    filename: '[name].js',
+    chunkFilename: '[name].chunk.js',
     clean: true,
   },
   module: {
@@ -37,11 +35,7 @@ module.exports = {
         use: {
           loader: 'babel-loader',
           options: {
-            presets: [
-              '@babel/preset-env',
-              '@babel/preset-react',
-              '@babel/preset-typescript',
-            ],
+            presets: [ '@babel/preset-env', '@babel/preset-react', '@babel/preset-typescript', ],
           },
         },
       },
@@ -51,42 +45,27 @@ module.exports = {
           'style-loader',
           {
             loader: 'css-loader',
-            options: {
-              modules: false,
-              sourceMap: !isProduction,
-              importLoaders: 1,
-            },
+            options: { modules: false, sourceMap: true, importLoaders: 1, },
           },
         ],
       },
     ],
   },
-  resolve: {
-    extensions: ['.ts', '.tsx', '.js', '.jsx'],
-  },
+  resolve: { extensions: ['.ts', '.tsx', '.js', '.jsx'], },
   plugins: [
     new webpack.container.ModuleFederationPlugin({
       name: 'blogShell',
       filename: 'remoteEntry.js',
-      remotes: { blogComments },
+      remotes: getRemotesEntryUrl(),
       shared: {
-        react: {
-          singleton: true,
-          requiredVersion: '^19.0.0',
-        },
-        'react-dom': {
-          singleton: true,
-          requiredVersion: '^19.0.0',
-        },
-        'react-router-dom': {
-          singleton: true,
-          requiredVersion: '^7.9.4',
-        },
+        react: { singleton: true, requiredVersion: '^19.0.0', },
+        'react-dom': { singleton: true, requiredVersion: '^19.0.0', },
+        'react-router-dom': { singleton: true, requiredVersion: '^7.9.4', },
       },
     }),
     new HtmlWebpackPlugin({
       template: './public/index.html',
-      minify: isProduction ? {
+      minify: {
         removeComments: true,
         collapseWhitespace: true,
         removeRedundantAttributes: true,
@@ -97,7 +76,7 @@ module.exports = {
         minifyJS: true,
         minifyCSS: true,
         minifyURLs: true,
-      } : undefined,
+      },
     }),
   ],
 };

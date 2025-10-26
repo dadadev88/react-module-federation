@@ -5,7 +5,7 @@
   "scripts": {
     "start": "webpack-dev-server --config webpack.config.js --mode development --open",
     "dev": "webpack-dev-server --config webpack.config.js --mode development",
-    "build": "export APP_ENV=production && webpack --config webpack.config.js --mode production",
+    "build": "webpack --config webpack.config.prod.js --mode production",
     "serve": "http-server dist -p 2000"
   },
   "dependencies": {

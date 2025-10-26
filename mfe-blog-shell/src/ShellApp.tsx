@@ -3,7 +3,8 @@ import './ShellApp.css';
 import { Header } from './components/Header/Header';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 
-const BlogComments = lazy(() => import('blogComments/BlogComments'));
+const BlogComment = lazy(() => import('blogComments/BlogComments'));
+const HomeComponent = lazy(() => import('blogHome/BlogHome'));
 
 const App: React.FC<{children: React.ReactNode}> = ({children}) => {
   return (
@@ -22,8 +23,10 @@ const ShellApp: React.FC = () => {
       <Routes>
         <Route path="*" element={<App children={
           <Routes>
-            <Route path="/comments/*" element={<BlogComments />} />
-            <Route path="*" element={<Navigate to="/" />} />
+            <Route path="/" element={<Navigate to="/home" />} />
+            <Route path="/comments/*" element={<BlogComment />} />
+            <Route path="/home" element={<HomeComponent />} />
+            <Route path="*" element={<Navigate to="/home" />} />
           </Routes>
         } />} />
       </Routes>

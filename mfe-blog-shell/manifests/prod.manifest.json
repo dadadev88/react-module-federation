@@ -1,0 +1,10 @@
+[
+  {
+    "name": "mfe-blog-comments",
+    "moduleName": "mfeBlogComments"
+  },
+  {
+    "name": "mfe-blog-home",
+    "moduleName": "mfeBlogHome"
+  }
+]

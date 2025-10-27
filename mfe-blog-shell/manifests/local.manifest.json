@@ -1,0 +1,14 @@
+[
+  {
+    "module": "mfeBlogComments",
+    "remoteEntryUrl": "http://localhost:3001/remoteEntry.js"
+  },
+  {
+    "module": "mfeBlogHome",
+    "remoteEntryUrl": "http://localhost:3002/remoteEntry.js"
+  },
+  {
+    "module": "feAgenciesReto",
+    "remoteEntryUrl": "http://localhost:4200/remoteEntry.js"
+  }
+]

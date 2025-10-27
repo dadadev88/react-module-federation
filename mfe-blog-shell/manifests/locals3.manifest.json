@@ -1,0 +1,12 @@
+[
+  {
+    "name": "mfe-blog-comments",
+    "module": "mfeBlogComments",
+    "remoteUrl": "http://localhost/aws/s3dadadevp01-local/blog-app/mfe-blog-comments/remoteEntry.js"
+  },
+  {
+    "name": "mfe-blog-home",
+    "module": "mfeBlogHome",
+    "remoteUrl": "http://localhost/aws/s3dadadevp01-local/blog-app/mfe-blog-home/remoteEntry.js"
+  }
+]

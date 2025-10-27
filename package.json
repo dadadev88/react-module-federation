@@ -1,8 +1,0 @@
-{
-  "scripts": {
-    "deploy:shell": "sh deploy.sh blog-app mfe-blog-shell",
-    "deploy:comments": "sh deploy.sh blog-app mfe-blog-comments",
-    "deploy:home": "sh deploy.sh blog-app mfe-blog-home",
-    "deploy:all": "npm run deploy:shell && npm run deploy:comments && npm run deploy:home"
-  }
-}

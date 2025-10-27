@@ -1,0 +1,105 @@
+#!/bin/bash
+show_help() {
+    echo "Usage: $0 {APP} {ENV}"
+
+    echo ""
+    echo "Options:"
+    echo "  APP      - Micro Frontend App
+        (mfe-blog-shell, mfe-blog-comments, mfe-blog-home)"
+    echo "  ENV      - Deploy environment (local, s3local, prod)"\n
+    echo ""
+    echo "Examples:"
+    echo "> deploy mfe-blog-shell locals3"
+    echo "> deploy mfe-blog-comments prod"
+}
+
+# Colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
+BLUE='\033[0;34m'
+MAGENTA='\033[0;35m'
+CYAN='\033[0;36m'
+NC='\033[0m'
+
+print_header() {
+    echo -e ""
+    echo -e "$GREEN ========= APPLICATION DEPLOYMENT =========$NC"
+    echo -e "   $GREEN*         App: $NC $APP_NAME"
+    echo -e "   $GREEN*     MFE App: $NC $MFE_APP_NAME"
+    echo -e "   $GREEN*         Env: $NC $ENVIRONMENT_APP"
+    echo -e "   $GREEN*    Env file: $NC $ENV_FILE"
+    echo -e ""
+    echo -e "$YELLOW ========= AWS DEPLOYMENT =========$NC"
+    echo -e "   $YELLOW*    S3 Bucket: $NC $AWS_S3_BUCKET"
+    echo -e ""
+}
+
+build() {
+    echo "Moving to $APP_NAME/$MFE_APP_NAME"
+    cd $MFE_APP_NAME
+    echo "Clearing dist/"
+    rm -rf ./dist/
+    echo "Building $APP_NAME/$MFE_APP_NAME"
+    npm run build:$ENVIRONMENT_APP
+    # Remove all txt files
+    rm -rf ./dist/*.txt
+}
+
+deploy() {
+    echo "Clearing $AWS_S3_BUCKET_PATH"
+    aws s3 rm $AWS_S3_BUCKET_PATH --recursive
+
+    echo "Deploying to $AWS_S3_BUCKET_PATH"
+
+    if [ "$ENVIRONMENT_APP" == "prod" ]; then
+        aws s3 sync dist/ $AWS_S3_BUCKET_PATH
+    else
+        awslocal s3 sync dist/ $AWS_S3_BUCKET_PATH
+    fi
+    cd ..
+}
+
+set_env_variables() {
+    source deploy/environments/$2
+
+    APP_NAME="blog-app"
+    MFE_APP_NAME=$1
+    ENVIRONMENT_APP=$2
+    ENV_FILE="deploy/environments/$2"
+    AWS_S3_BUCKET_PATH="s3://$AWS_S3_BUCKET/$APP_NAME/$MFE_APP_NAME"
+
+    if [ ! -d "$MFE_APP_NAME" ]; then
+        echo -e "$RED Error: MFE ./$MFE_APP_NAME directorynot found$NC"
+        exit 1
+    fi
+
+    if [ ! -f "$ENV_FILE" ]; then
+        echo -e "$RED Error: Env file $ENV_FILE not found$NC"
+        exit 1
+    fi
+}
+
+run() {
+    set_env_variables "$1" "$2"
+
+    print_header
+    build
+    deploy
+}
+
+case "$1" in
+    help)
+        show_help
+        exit 0
+        ;;
+    *)
+    if [ "$#" -ne 2 ]; then
+        echo -e "$RED Error: Invalid number of arguments$NC"
+        echo -e "$RED Requiered 2 arguments: MFE name and environment$NC"
+        show_help
+        exit 1
+    fi
+        run "$1" "$2"
+        ;;
+esac

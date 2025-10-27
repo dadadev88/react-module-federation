@@ -10,3 +10,9 @@ declare module 'mfeBlogHome/BlogHome' {
   export default HomeApp;
 }
 
+declare module 'feAgenciesReto/bootstrap' {
+  const AngularComponent: ComponentType<{}>;
+  export default AngularComponent;
+}
+
+

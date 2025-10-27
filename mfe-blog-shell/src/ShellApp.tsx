@@ -1,19 +1,20 @@
 import React, { lazy, Suspense } from 'react';
-import './ShellApp.css';
 import { Header } from './components/Header/Header';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 
-const BlogComment = lazy(() => import('blogComments/BlogComments'));
-const HomeComponent = lazy(() => import('blogHome/BlogHome'));
+const BlogComment = lazy(() => import('mfeBlogComments/BlogComments'));
+const HomeComponent = lazy(() => import('mfeBlogHome/BlogHome'));
 
 const App: React.FC<{children: React.ReactNode}> = ({children}) => {
   return (
-    <div className="ShellApp">
+    <>
       <Header />
-      <main>
-        {children}
-      </main>
-    </div>
+      <Suspense fallback={<div>Loading...</div>}>
+        <main className="min-h-screen bg-gray-900">
+          {children}
+        </main>
+      </Suspense>
+    </>
   );
 };
 
@@ -25,7 +26,7 @@ const ShellApp: React.FC = () => {
           <Routes>
             <Route path="/" element={<Navigate to="/home" />} />
             <Route path="/comments/*" element={<BlogComment />} />
-            <Route path="/home" element={<HomeComponent />} />
+            <Route path="/home/*" element={<HomeComponent />} />
             <Route path="*" element={<Navigate to="/home" />} />
           </Routes>
         } />} />

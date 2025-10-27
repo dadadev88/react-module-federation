@@ -1,30 +1,31 @@
 const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const dotenv = require('../utils/dotenv.util');
+const { getRemotesEntryUrl, printHeaders } = require('../utils/mfe.util');
 
-const publicPath = 'http://localhost:3000/';
+dotenv.loadEnv(process.env.ENVIRONMENT_APP);
 
-const getRemotesEntryUrl = () => {
-  const REMOTE_BASE_URL = 'http://localhost';
+printHeaders();
 
-  return {
-    blogComments: 'blogComments@' + REMOTE_BASE_URL + ':3001/remoteEntry.js',
-    blogHome: 'blogHome@' + REMOTE_BASE_URL + ':3002/remoteEntry.js',
-  };
-}
+const isProduction = process.env.WEBPACK_MODE === 'production';
+const PUBLIC_PATH = process.env.APP_PUBLIC_PATH;
+const remotes = getRemotesEntryUrl({
+  env: process.env.ENVIRONMENT_APP,
+});
 
-console.log('Public path:', publicPath);
-console.log(`Blog remotes entry:`, getRemotesEntryUrl());
+console.log('Remotes:', remotes);
+console.log('PUBLIC_PATH:', PUBLIC_PATH);
 
 module.exports = {
   entry: './src/index.js',
-  mode: 'development',
-  devServer: { port: 3000, hot: true, historyApiFallback: true, },
+  mode: process.env.WEBPACK_MODE,
+  devServer: { port: process.env.WEBPACK_DEV_PORT, hot: true, historyApiFallback: true, },
   output: {
     path: path.resolve(__dirname, 'dist'),
-    publicPath,
-    filename: '[name].js',
-    chunkFilename: '[name].chunk.js',
+    publicPath: PUBLIC_PATH,
+    filename: isProduction ? '[name].[contenthash:8].js' : '[name].js',
+    chunkFilename: isProduction ? '[name].[contenthash:8].chunk.js' : '[name].chunk.js',
     clean: true,
   },
   module: {
@@ -56,16 +57,17 @@ module.exports = {
     new webpack.container.ModuleFederationPlugin({
       name: 'blogShell',
       filename: 'remoteEntry.js',
-      remotes: getRemotesEntryUrl(),
+      remotes,
       shared: {
         react: { singleton: true, requiredVersion: '^19.0.0', },
         'react-dom': { singleton: true, requiredVersion: '^19.0.0', },
         'react-router-dom': { singleton: true, requiredVersion: '^7.9.4', },
+        'react-icons': { singleton: true, requiredVersion: '^5.5.0', },
       },
     }),
     new HtmlWebpackPlugin({
       template: './public/index.html',
-      minify: {
+      minify: isProduction ? {
         removeComments: true,
         collapseWhitespace: true,
         removeRedundantAttributes: true,
@@ -76,7 +78,7 @@ module.exports = {
         minifyJS: true,
         minifyCSS: true,
         minifyURLs: true,
-      },
+      } : false,
     }),
   ],
 };

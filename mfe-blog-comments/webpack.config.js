@@ -1,27 +1,26 @@
 const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const dotenv = require('../utils/dotenv.util');
+const { printHeaders } = require('../utils/mfe.util');
 
-const LOCAL_PORT = 3001;
-const isProduction = process.env.APP_ENV === 'production';
-const publicPath = isProduction
-  ? '/aws/dadadev/blog-app/remote/mfe-blog-comments/'
-  : 'http://localhost:' + LOCAL_PORT + '/';
+dotenv.loadEnv(process.env.ENVIRONMENT_APP);
+printHeaders();
 
-console.log('Package is built in', isProduction ? 'production' : 'development');
-console.log('Public path:', publicPath);
+const isProduction = process.env.WEBPACK_MODE === 'production';
+const PUBLIC_PATH = process.env.APP_PUBLIC_PATH;
 
 module.exports = {
   entry: './src/index.js',
-  mode: isProduction ? 'production' : 'development',
+  mode: process.env.WEBPACK_MODE,
   devServer: {
-    port: LOCAL_PORT,
+    port: process.env.WEBPACK_DEV_PORT,
     hot: true,
     historyApiFallback: true,
   },
   output: {
     path: path.resolve(__dirname, 'dist'),
-    publicPath,
+    publicPath: PUBLIC_PATH,
     filename: isProduction ? '[name].[contenthash:8].js' : '[name].js',
     chunkFilename: isProduction ? '[name].[contenthash:8].chunk.js' : '[name].chunk.js',
     clean: true,
@@ -53,24 +52,16 @@ module.exports = {
   },
   plugins: [
     new webpack.container.ModuleFederationPlugin({
-      name: 'blogComments',
+      name: 'mfeBlogComments',
       filename: 'remoteEntry.js',
       exposes: {
         './BlogComments': './src/App',
       },
       shared: {
-        react: {
-          singleton: true,
-          requiredVersion: '^19.0.0',
-        },
-        'react-dom': {
-          singleton: true,
-          requiredVersion: '^19.0.0',
-        },
-        'react-router-dom': {
-          singleton: true,
-          requiredVersion: '^7.9.4',
-        },
+        react: { singleton: true, requiredVersion: '^19.0.0', },
+        'react-dom': { singleton: true, requiredVersion: '^19.0.0', },
+        'react-router-dom': { singleton: true, requiredVersion: '^7.9.4', },
+        'react-icons': { singleton: true, requiredVersion: '^5.5.0', },
       },
     }),
     new HtmlWebpackPlugin({
